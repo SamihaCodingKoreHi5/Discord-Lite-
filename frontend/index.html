@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Lite - Premium Real-Time Chat</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ================= SYSTEM BACKGROUND ANIMATION ================= -->
+    <div class="bg-blur-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <!-- ================= LOGIN SCREEN ================= -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-icon">
+                    <i class="fa-brands fa-discord"></i>
+                </div>
+                <h1>Welcome back!</h1>
+                <p>We're so excited to see you again!</p>
+            </div>
+
+            <div class="input-group">
+                <label for="usernameInput">USERNAME</label>
+                <input
+                    type="text"
+                    id="usernameInput"
+                    placeholder="Enter your username"
+                    maxlength="20"
+                    autocomplete="off"
+                    required
+                >
+                <div id="loginError" class="login-error"></div>
+            </div>
+
+            <button id="joinBtn" class="gradient-btn">
+                <span>Join Chat</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            
+            <div class="login-footer">
+                <span>By joining, you agree to our Terms of Service.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CHAT CONTAINER ================= -->
+    <div id="chatContainer" class="chat-container hidden">
+        
+        <!-- 1. Left Sidebar: Server / Channels List -->
+        <aside id="channelsSidebar" class="sidebar channels-sidebar">
+            <div class="sidebar-header clickable">
+                <h3><i class="fa-solid fa-server-hub header-icon"></i> Dev Space</h3>
+                <i class="fa-solid fa-chevron-down chevron-icon"></i>
+            </div>
+
+            <div class="sidebar-scrollable">
+                <div class="category-header">
+                    <span>TEXT CHANNELS</span>
+                    <i class="fa-solid fa-plus category-add"></i>
+                </div>
+                
+                <ul class="channel-list">
+                    <li class="channel-item active" data-channel="general">
+                        <i class="fa-solid fa-hashtag channel-hash"></i>
+                        <span class="channel-name">general</span>
+                        <span class="unread-badge hidden">0</span>
+                    </li>
+                    <li class="channel-item" data-channel="lounge">
+                        <i class="fa-solid fa-hashtag channel-hash"></i>
+                        <span class="channel-name">lounge</span>
+                        <span class="unread-badge hidden">0</span>
+                    </li>
+                    <li class="channel-item" data-channel="kareem-bot">
+                        <i class="fa-solid fa-hashtag channel-hash"></i>
+                        <span class="channel-name">kareem-bot</span>
+                        <span class="unread-badge hidden">0</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- User Panel at the bottom -->
+            <div class="user-panel">
+                <div class="user-info">
+                    <div id="currentUserAvatar" class="avatar-wrapper">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="user-details">
+                        <div id="currentUsername" class="username-display">Sifat</div>
+                        <div class="user-status-text"><span class="status-dot green"></span>Online</div>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <button id="logoutBtn" title="Logout & Exit" class="action-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. Main Chat Workspace -->
+        <main class="main-chat">
+            
+            <!-- Chat Header -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <button id="toggleChannelsBtn" class="mobile-toggle-btn" title="Toggle Channels">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <i class="fa-solid fa-hashtag channel-hash-active"></i>
+                    <h2 id="activeChannelName">general</h2>
+                    <span class="channel-desc-divider"></span>
+                    <span id="activeChannelDesc" class="channel-description">Welcome to #general!</span>
+                </div>
+
+                <div class="header-right">
+                    <!-- Connection Status Badge -->
+                    <div id="connectionStatus" class="connection-status connected">
+                        <span class="status-pulse-dot"></span>
+                        <span class="status-label">Connected</span>
+                    </div>
+
+                    <!-- Keyboard Shortcut Tooltip -->
+                    <div class="shortcuts-hint" title="Press Esc to focus input or clear search. Press Enter to send.">
+                        <i class="fa-regular fa-keyboard"></i>
+                    </div>
+
+                    <!-- Mobile Member Toggle -->
+                    <button id="toggleMembersBtn" class="mobile-toggle-btn" title="Toggle Members">
+                        <i class="fa-solid fa-users"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Content (Messages + Input) -->
+            <div class="chat-content-wrapper">
+                
+                <!-- Messages Board -->
+                <div id="messagesBoard" class="messages-board">
+                    <!-- Empty state shown when empty -->
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-hashtag"></i>
+                        </div>
+                        <h3>Welcome to #general!</h3>
+                        <p>This is the start of the #general channel. Send a message to break the ice!</p>
+                        <p class="ai-hint"><i class="fa-solid fa-circle-info"></i> Type <strong>@Kareem</strong> followed by a question to talk to the AI bot!</p>
+                    </div>
+                    
+                    <div id="messagesContainer" class="messages-container">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Bottom Status / Typing -->
+                <div class="chat-footer-overlay">
+                    <div id="typingIndicator" class="typing-indicator">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+
+                <!-- Input area -->
+                <div class="chat-input-area">
+                    <div class="chat-input-container">
+                        <input
+                            id="messageInput"
+                            type="text"
+                            placeholder="Message #general"
+                            maxlength="2000"
+                            autocomplete="off"
+                            disabled
+                        >
+                        <button id="sendBtn" class="send-message-btn" title="Send Message" disabled>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 3. Right Sidebar: Members List -->
+        <aside id="membersSidebar" class="sidebar members-sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fa-solid fa-users-viewfinder header-icon"></i> Members</h3>
+            </div>
+            
+            <div class="sidebar-scrollable">
+                <div class="members-group">
+                    <div class="group-header">
+                        ONLINE — <span id="onlineCount">0</span>
+                    </div>
+                    <div id="onlineMembersList" class="members-list">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+
+                <div class="members-group">
+                    <div class="group-header">
+                        OFFLINE — <span id="offlineCount">0</span>
+                    </div>
+                    <div id="offlineMembersList" class="members-list">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Background dim overlay for mobile sidebar toggles -->
+    <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
